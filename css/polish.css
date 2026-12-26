@@ -189,3 +189,113 @@ body.nav-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .js .animate{opacity:1;transform:none}
 }
+
+
+/* Footer redesign — give the brand mark room and make the footer feel intentional. */
+.site-footer{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(115deg,#061b3c 0%,#082f67 58%,#06446b 100%);
+}
+.site-footer::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:3px;
+  background:linear-gradient(90deg,#05b9cf 0%,#1684d8 48%,#05b9cf 100%);
+}
+.footer-main{
+  grid-template-columns:minmax(260px,1.25fr) minmax(150px,.65fr) minmax(210px,.8fr);
+  align-items:start;
+  gap:clamp(34px,5vw,76px);
+  padding:58px clamp(24px,6vw,96px) 48px;
+}
+.footer-brand{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:14px;
+  max-width:360px;
+}
+.footer-brand img{
+  display:block!important;
+  width:190px;
+  height:auto;
+  filter:none;
+  margin:0 0 2px;
+}
+.footer-brand::before{content:none!important;display:none!important}
+.footer-brand .footer-tagline{
+  margin:0;
+  padding:0;
+  border:0;
+  color:#fff;
+  font-family:"Manrope",sans-serif;
+  font-size:11px;
+  font-weight:800;
+  line-height:1.4;
+  letter-spacing:.17em;
+}
+.footer-brand span{
+  max-width:300px;
+  color:#c2d4e9;
+  font-size:13px;
+  line-height:1.75;
+}
+.footer-links{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:11px;
+}
+.footer-links::before,.footer-contact::before{
+  display:block;
+  margin:0 0 7px;
+  color:#6ed8e6;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.18em;
+}
+.footer-links::before{content:"EXPLORE"}
+.footer-contact::before{content:"GET IN TOUCH"}
+.footer-links a,.footer-contact a{
+  color:#d4e2f2;
+  font-size:13px;
+  line-height:1.5;
+  transition:color .2s ease,transform .2s ease;
+}
+.footer-links a:hover,.footer-contact a:hover{
+  color:#fff;
+  transform:translateX(3px);
+}
+.footer-contact{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:12px;
+}
+.footer-contact a{
+  overflow-wrap:anywhere;
+}
+.footer-bottom{
+  padding:18px clamp(24px,6vw,96px);
+  border-top:1px solid rgba(210,230,250,.16);
+  color:#aebfd5;
+  font-size:11px;
+}
+.footer-bottom a{color:#d4e2f2;font-size:11px}
+@media(max-width:920px){
+  .footer-main{grid-template-columns:1.2fr .8fr;gap:36px}
+  .footer-brand{grid-column:1/-1;max-width:440px}
+  .footer-links{justify-content:flex-start}
+}
+@media(max-width:620px){
+  .footer-main{grid-template-columns:1fr;gap:30px;padding:42px 22px 34px}
+  .footer-brand{grid-column:auto;max-width:100%}
+  .footer-brand img{width:178px}
+  .footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+  .footer-links::before{grid-column:1/-1}
+  .footer-contact{gap:10px}
+  .footer-bottom{padding:16px 22px;gap:8px}
+}
