@@ -35,22 +35,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .form-privacy a{color:#075fc9;font-weight:700}
 body.nav-open{overflow:hidden}
 
-/* Footer wordmark: render the company name as crisp live text, not a
-   scaled image, so every letter stays sharp on all screen sizes. */
+/* Footer wordmark: clean, confident Manrope typography stays crisp at
+   every size and gives the brand a deliberate, premium wordmark treatment. */
 .footer-brand img{display:none!important}
 .footer-brand::before{
   content:"DXVION";
-  display:block;
+  display:flex;
+  align-items:center;
   width:155px;
-  height:47px;
+  min-height:47px;
   flex:0 0 auto;
   color:#fff;
-  font-family:"Manrope","Inter",sans-serif;
-  font-size:30px;
+  font-family:"Manrope",sans-serif;
+  font-size:29px;
   font-weight:800;
-  line-height:1.35;
-  letter-spacing:.045em;
+  line-height:1;
+  letter-spacing:.075em;
   white-space:nowrap;
+  text-rendering:geometricPrecision;
+  -webkit-font-smoothing:antialiased;
 }
 
 /* Contact directory: five addresses should read as a clean directory rather
