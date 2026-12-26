@@ -35,16 +35,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .form-privacy a{color:#075fc9;font-weight:700}
 body.nav-open{overflow:hidden}
 
-/* Footer logo: exact transparent director wordmark. The artwork itself is
-   transparent, so it can sit directly on the footer gradient with no box. */
+/* Footer wordmark: render the company name as crisp live text, not a
+   scaled image, so every letter stays sharp on all screen sizes. */
 .footer-brand img{display:none!important}
 .footer-brand::before{
-  content:"";
+  content:"DXVION";
   display:block;
   width:155px;
   height:47px;
   flex:0 0 auto;
-  background:url("../images/footer-logo.svg?v=5") left center/contain no-repeat;
+  color:#fff;
+  font-family:"Manrope","Inter",sans-serif;
+  font-size:30px;
+  font-weight:800;
+  line-height:1.35;
+  letter-spacing:.045em;
+  white-space:nowrap;
 }
 
 /* Contact directory: five addresses should read as a clean directory rather
